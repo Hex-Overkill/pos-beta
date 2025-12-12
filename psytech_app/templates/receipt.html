@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt #{{ sale.id }} - PsyTech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <div class="max-w-2xl mx-auto bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700">
+    <h1 class="text-2xl text-pink-500 font-bold mb-4">📄 Receipt #{{ sale.id }}</h1>
+    <p class="text-gray-400 mb-4">Date: {{ sale.date.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+
+    <div class="overflow-x-auto">
+      <table class="table-auto w-full text-left border-collapse">
+        <thead class="bg-gray-700 text-gray-300">
+          <tr>
+            <th class="px-4 py-2">Item</th>
+            <th class="px-4 py-2">Qty</th>
+            <th class="px-4 py-2">Price</th>
+            <th class="px-4 py-2">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr class="border-b border-gray-700 hover:bg-gray-700">
+            <td class="px-4 py-2">{{ item.name }}</td>
+            <td class="px-4 py-2">{{ item.qty }}</td>
+            <td class="px-4 py-2">${{ item.price }}</td>
+            <td class="px-4 py-2">${{ item.total }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4" class="px-4 py-2 text-center text-gray-500 italic">No items</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-2xl text-pink-400 font-bold mt-4">Total: ${{ sale.total }}</h2>
+    <p class="mt-2 text-gray-400">Thank you for shopping @ PsyTech!</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsyTech Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl text-pink-500 font-bold">🛒 PsyTech Shop</h1>
+    <a href="/logout" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">Logout</a>
+  </header>
+
+  <!-- Shop Form -->
+  <form method="POST" class="space-y-6">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for p in products %}
+      <div class="bg-gray-800 p-4 rounded-xl shadow-xl border border-gray-700 flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-semibold text-pink-400">{{ p.name }}</h2>
+          <p class="mt-1 text-gray-300">Price: ${{ p.price }}</p>
+          <p class="mt-1 text-gray-300">Available: {{ p.quantity }}</p>
+        </div>
+        <div class="mt-4">
+          <label for="product_{{ p.id }}" class="text-gray-200">Qty:</label>
+          <input type="number" id="product_{{ p.id }}" name="product_{{ p.id }}" min="0" max="{{ p.quantity }}" value="0"
+                 class="w-full mt-1 p-2 rounded-lg border border-gray-600 bg-gray-900 text-gray-100 focus:outline-none focus:border-pink-500">
+        </div>
+      </div>
+      {% else %}
+      <p class="text-gray-400 italic">No products available.</p>
+      {% endfor %}
+    </div>
+
+    <div class="mt-6">
+      <button type="submit" class="bg-pink-500 hover:bg-pink-600 px-6 py-3 rounded-lg shadow text-white font-semibold transition">
+        Checkout
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-center text-gray-500">
+    &copy; 2025 PsyTech POS. All rights reserved.
+  </footer>
+
+</body>
+</html>

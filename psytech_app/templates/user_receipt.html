@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsyTech User Receipt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl text-pink-500 font-bold">📄 Receipt</h1>
+    <div class="flex gap-2">
+      <a href="/shop" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">Back to Shop</a>
+      <button onclick="window.print()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">🖨 Print</button>
+    </div>
+  </header>
+
+  <!-- Receipt Info -->
+  <section class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700">
+    <p class="text-gray-300">Receipt #{{ sale.id }}</p>
+    <p class="text-gray-300">Date: {{ sale.date.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+
+    <!-- Items Table -->
+    <div class="overflow-x-auto mt-4">
+      <table class="table-auto w-full text-left border border-gray-700">
+        <thead class="bg-gray-700 text-gray-300">
+          <tr>
+            <th class="px-4 py-2">Item</th>
+            <th class="px-4 py-2">Quantity</th>
+            <th class="px-4 py-2">Price</th>
+            <th class="px-4 py-2">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr class="bg-gray-900 hover:bg-gray-800 border-b border-gray-700">
+            <td class="px-4 py-2">{{ item.name }}</td>
+            <td class="px-4 py-2">{{ item.qty }}</td>
+            <td class="px-4 py-2">${{ item.price }}</td>
+            <td class="px-4 py-2">${{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Total -->
+    <h2 class="text-2xl text-pink-400 font-bold mt-4">Total: ${{ sale.total }}</h2>
+
+    <p class="mt-2 text-gray-300">Thank you for shopping with PsyTech!</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-center text-gray-500">
+    &copy; 2025 PsyTech POS. All rights reserved.
+  </footer>
+
+</body>
+</html>

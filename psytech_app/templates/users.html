@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users - PsyTech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <!-- Header -->
+  <header class="flex flex-col md:flex-row justify-between items-center mb-6">
+    <h1 class="text-3xl text-pink-500 font-bold mb-4 md:mb-0">👤 Manage Users</h1>
+    <a href="/" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">⬅️ Back to Dashboard</a>
+  </header>
+
+  <!-- Add User Form -->
+  <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 mb-6">
+    <h2 class="text-lg text-gray-300 font-semibold mb-4">Add New User</h2>
+    <form method="POST" action="/users/add" class="flex flex-col md:flex-row gap-3">
+      <input type="text" name="username" placeholder="Username"
+             class="p-3 rounded-lg border border-gray-600 bg-gray-800 text-gray-100 focus:outline-none focus:border-pink-500 flex-1" required>
+      <input type="password" name="password" placeholder="Password"
+             class="p-3 rounded-lg border border-gray-600 bg-gray-800 text-gray-100 focus:outline-none focus:border-pink-500 flex-1" required>
+      <button type="submit" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">Add User</button>
+    </form>
+  </div>
+
+  <!-- Users Table -->
+  <div class="overflow-x-auto rounded-lg border border-gray-700">
+    <table class="table-auto w-full text-left">
+      <thead class="bg-gray-800 text-gray-300">
+        <tr>
+          <th class="px-4 py-2">Username</th>
+          <th class="px-4 py-2">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr class="bg-gray-900 hover:bg-gray-800 border-b border-gray-700">
+          <td class="px-4 py-2">{{ u.username }}</td>
+          <td class="px-4 py-2 flex gap-2">
+            <!-- Edit button opens modal or new page -->
+            <a href="/users/edit/{{ u.id }}" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-lg shadow text-white font-semibold transition">Edit</a>
+            <!-- Delete button -->
+            <form method="POST" action="/users/delete/{{ u.id }}" onsubmit="return confirm('Are you sure?')">
+              <button type="submit" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg shadow text-white font-semibold transition">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="2" class="px-4 py-2 text-center text-gray-500 italic">No users found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

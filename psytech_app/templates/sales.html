@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <header class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl text-pink-500 font-bold">📈 Sales History</h1>
+    <a href="/" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow text-white font-semibold transition">⬅ Dashboard</a>
+  </header>
+
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-gray-800">
+        <th class="border px-4 py-2">#</th>
+        <th class="border px-4 py-2">Date</th>
+        <th class="border px-4 py-2">Total ($)</th>
+        <th class="border px-4 py-2">Receipt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sales %}
+      <tr class="bg-gray-700 hover:bg-gray-600 transition">
+        <td class="border px-4 py-2">{{ s.id }}</td>
+        <td class="border px-4 py-2">{{ s.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td class="border px-4 py-2">{{ s.total }}</td>
+        <td class="border px-4 py-2">
+          <a href="{{ url_for('receipt', sale_id=s.id) }}" class="bg-pink-500 hover:bg-pink-600 px-3 py-1 rounded shadow text-white font-semibold transition">Download PDF</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4" class="text-center p-4 text-gray-400 italic">No sales yet</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>

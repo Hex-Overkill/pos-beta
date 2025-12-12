@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsyTech Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-6">
+
+  <!-- Header -->
+  <header class="flex flex-col md:flex-row justify-between items-center mb-8">
+    <h1 class="text-4xl text-pink-500 font-bold mb-4 md:mb-0">📊 PsyTech Dashboard</h1>
+   <!-- Add this button to your <nav> in the header -->
+<nav class="flex space-x-4">
+  <a href="/products" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow-md text-white font-semibold transition">Products</a>
+  <a href="/sell" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow-md text-white font-semibold transition">Sell</a>
+  <a href="/users" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow-md text-white font-semibold transition">Users</a>
+  <a href="/logout" class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg shadow-md text-white font-semibold transition">Logout</a>
+</nav>
+
+  </header>
+
+  <!-- Stats Grid -->
+  <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 transform transition hover:scale-105 hover:shadow-2xl">
+      <h2 class="text-lg font-semibold text-gray-300">Total Sales</h2>
+      <p class="text-3xl font-bold text-pink-400 mt-2">{{ '$' ~ total_sales }}</p>
+      <!-- Button functional -->
+      <a href="/sales" class="mt-4 bg-pink-500 hover:bg-pink-600 px-4 py-2 rounded-lg shadow text-white font-semibold transition inline-block">View Details</a>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 transform transition hover:scale-105 hover:shadow-2xl">
+      <h2 class="text-lg font-semibold text-gray-300">Total Stock</h2>
+      <p class="text-3xl font-bold text-pink-400 mt-2">{{ total_items }}</p>
+      <!-- Button functional -->
+      <a href="/products" class="mt-4 bg-pink-500 hover:bg-pink-600 px-4 py-2 rounded-lg shadow text-white font-semibold transition inline-block">Manage Stock</a>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 transform transition hover:scale-105 hover:shadow-2xl">
+      <h2 class="text-lg font-semibold text-gray-300">Low Stock Items</h2>
+      <ul class="mt-2 space-y-1 text-gray-200">
+        {% for p in low_stock %}
+        <li class="text-red-400 animate-pulse">• {{ p.name }} ({{ p.quantity }})</li>
+        {% else %}
+        <li class="text-gray-400 italic">All stocks are healthy</li>
+        {% endfor %}
+      </ul>
+      <!-- Button functional -->
+      <a href="/add_product" class="mt-4 bg-pink-500 hover:bg-pink-600 px-4 py-2 rounded-lg shadow text-white font-semibold transition inline-block">Restock Now</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-center text-gray-500">
+    &copy; 2025 PsyTech POS. All rights reserved.
+  </footer>
+</body>
+</html>
